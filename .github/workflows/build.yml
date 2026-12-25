@@ -13,11 +13,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: windows-latest -- --publish never
+          - os: windows-latest
             cmd: npm run dist:win -- --publish never
           - os: macos-latest
             cmd: npm run dist:mac -- --publish never
-          - os: ubuntu-latest -- --publish never
+          - os: ubuntu-latest
             cmd: npm run dist:linux -- --publish never
 
     steps:
