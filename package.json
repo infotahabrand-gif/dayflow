@@ -1,0 +1,73 @@
+{
+  "name": "dayflow-companion",
+  "productName": "DayFlow",
+  "version": "1.0.0",
+  "description": "DayFlow — همراه روزانه دوزبانه (فارسی/انگلیسی) با حالت‌های کلاسیک و مدرن",
+  "main": "electron/main.js",
+  "author": "DayFlow",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "serve": "npx --yes serve .",
+    "prepare:www": "node scripts/sync-www.mjs",
+    "dist:win": "electron-builder --win nsis",
+    "dist:mac": "electron-builder --mac dmg",
+    "dist:linux": "electron-builder --linux AppImage deb",
+    "dist:all": "electron-builder -mwl",
+    "cap:init": "npm run prepare:www && npx cap init DayFlow com.dayflow.app --web-dir www",
+    "cap:add:android": "npm run prepare:www && npx cap add android",
+    "cap:add:ios": "npm run prepare:www && npx cap add ios",
+    "cap:sync": "npm run prepare:www && npx cap sync",
+    "cap:android": "npm run cap:sync && npx cap open android",
+    "cap:ios": "npm run cap:sync && npx cap open ios"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.1.0",
+    "@capacitor/cli": "^6.1.0",
+    "@capacitor/core": "^6.1.0",
+    "@capacitor/ios": "^6.1.0",
+    "electron": "^31.2.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.dayflow.app",
+    "productName": "DayFlow",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "manifest.json",
+      "sw.js",
+      "styles/**/*",
+      "js/**/*",
+      "icons/**/*",
+      "electron/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "icons/icon-512.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "DayFlow"
+    },
+    "mac": {
+      "target": ["dmg"],
+      "category": "public.app-category.productivity",
+      "icon": "icons/icon-512.png"
+    },
+    "linux": {
+      "target": ["AppImage", "deb"],
+      "category": "Utility",
+      "icon": "icons/icon-512.png"
+    }
+  }
+}

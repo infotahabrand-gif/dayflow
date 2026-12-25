@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-mode="modern" data-accent="default" data-density="comfortable">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DayFlow — همراه روزانه</title>
+  <meta name="theme-color" content="#090e1c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="DayFlow">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg class="ico ico-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">DayFlow</span>
+          <span class="brand-sub" data-i18n="brandSub">فضای کار روزانه</span>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-nav="overview">
+          <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span data-i18n="navToday">امروز</span>
+        </button>
+        <button class="nav-item" data-nav="tasks">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span data-i18n="navTasks">کارها</span>
+          <span class="nav-badge ltr-num" id="navTaskBadge">0</span>
+        </button>
+        <button class="nav-item" data-nav="notes">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h6"/></svg>
+          <span data-i18n="navNotes">یادداشت‌ها</span>
+        </button>
+        <button class="nav-item" data-nav="focus">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/><path d="M12 2v3"/></svg>
+          <span data-i18n="navFocus">تایمر تمرکز</span>
+        </button>
+        <button class="nav-item" data-nav="habits">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+          <span data-i18n="navHabits">عادت‌ها</span>
+        </button>
+        <button class="nav-item" data-nav="tools">
+          <svg class="ico" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8"/><path d="M8 11h2"/><path d="M14 11h2"/><path d="M8 15h2"/><path d="M14 15h2"/><path d="M8 19h8"/></svg>
+          <span data-i18n="navTools">ابزارها</span>
+        </button>
+        <button class="nav-item" data-nav="settings">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span data-i18n="navSettings">تنظیمات</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="lang-toggle" style="width:100%" role="group" aria-label="Language">
+          <button class="lang-btn active" style="flex:1" data-set-lang="fa" aria-pressed="true">فا</button>
+          <button class="lang-btn" style="flex:1" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <div class="mode-toggle" role="group" aria-label="Appearance mode">
+          <button class="mode-btn" data-set-mode="classic" data-i18n="modeClassic" aria-pressed="false">کلاسیک</button>
+          <button class="mode-btn active" data-set-mode="modern" data-i18n="modeModern" aria-pressed="true">مدرن</button>
+        </div>
+        <div class="muted" style="font-size:11.5px;text-align:center" data-i18n="storedLocally">ذخیره‌سازی امن در مرورگر شما</div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="mobile-brand">
+            <div class="brand-mark" style="width:28px;height:28px" aria-hidden="true">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
+            </div>
+            <span class="brand-name" style="font-size:16.5px">DayFlow</span>
+          </div>
+          <h1 class="topbar-title" id="topbarTitle">نمای امروز</h1>
+        </div>
+
+        <div class="topbar-right">
+          <div class="live-chip">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="topClock">--:--</span>
+          </div>
+          <div class="lang-toggle" role="group" aria-label="Switch language">
+            <button class="lang-btn active" data-set-lang="fa" aria-pressed="true">فا</button>
+            <button class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <div class="mode-toggle" role="group" aria-label="Switch Classic or Modern mode">
+            <button class="mode-btn" data-set-mode="classic" data-i18n="modeClassic" aria-pressed="false">کلاسیک</button>
+            <button class="mode-btn active" data-set-mode="modern" data-i18n="modeModern" aria-pressed="true">مدرن</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- ========== VIEW: OVERVIEW ========== -->
+        <section class="view active" id="view-overview">
+          <div class="card hero-card">
+            <div>
+              <div class="hero-eyebrow" data-i18n="dailySnapshot">خلاصه امروز</div>
+              <h2 class="hero-greeting" id="heroGreeting">صبح بخیر، دوست عزیز</h2>
+              <p class="hero-meta" id="heroMeta">--</p>
+            </div>
+            <div class="hero-clock">
+              <div class="clock-time" id="heroTime">00:00:00</div>
+              <div class="clock-date" id="heroDate">--</div>
+            </div>
+          </div>
+
+          <div class="grid-kpi">
+            <div class="card kpi-card">
+              <div class="kpi-top">
+                <span data-i18n="kpiTasks">کارهای انجام‌شده</span>
+                <span class="kpi-icon"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+              </div>
+              <div class="kpi-val ltr-num" id="kpiTasksVal">0 / 0</div>
+              <div class="kpi-bar"><div class="kpi-bar-fill" id="kpiTasksBar" style="width:0%"></div></div>
+              <div class="kpi-foot" id="kpiTasksFoot">--</div>
+            </div>
+
+            <div class="card kpi-card">
+              <div class="kpi-top">
+                <span data-i18n="kpiHabits">عادت‌های امروز</span>
+                <span class="kpi-icon"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg></span>
+              </div>
+              <div class="kpi-val ltr-num" id="kpiHabitsVal">0 / 0</div>
+              <div class="kpi-bar"><div class="kpi-bar-fill" id="kpiHabitsBar" style="width:0%"></div></div>
+              <div class="kpi-foot" id="kpiHabitsFoot">--</div>
+            </div>
+
+            <div class="card kpi-card">
+              <div class="kpi-top">
+                <span data-i18n="kpiFocus">جلسه‌های تمرکز</span>
+                <span class="kpi-icon"><svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/></svg></span>
+              </div>
+              <div class="kpi-val ltr-num" id="kpiFocusVal">0</div>
+              <div class="kpi-bar"><div class="kpi-bar-fill" id="kpiFocusBar" style="width:0%"></div></div>
+              <div class="kpi-foot" id="kpiFocusFoot">--</div>
+            </div>
+
+            <div class="card kpi-card">
+              <div class="kpi-top">
+                <span data-i18n="kpiBalance">تراز روزانه</span>
+                <span class="kpi-icon"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+              </div>
+              <div class="kpi-val ltr-num" id="kpiBudgetVal">$0.00</div>
+              <div class="kpi-bar"><div class="kpi-bar-fill" id="kpiBudgetBar" style="width:0%"></div></div>
+              <div class="kpi-foot" id="kpiBudgetFoot">--</div>
+            </div>
+          </div>
+
+          <div class="grid-main">
+            <div class="card col-7">
+              <div class="card-header">
+                <h3 class="card-title" data-i18n="priorityTasks">کارهای مهم امروز</h3>
+                <button class="btn btn-sm" data-nav="tasks" data-i18n="viewAll">مشاهده همه</button>
+              </div>
+              <form class="inline-form mb-3" id="overviewQuickTaskForm">
+                <input class="input grow" id="overviewQuickTaskInput" type="text" data-i18n-placeholder="quickAddTaskPlaceholder" placeholder="افزودن سریع کار جدید..." aria-label="Quick add task">
+                <select class="select" id="overviewQuickTaskPrio" style="width:122px" aria-label="Priority">
+                  <option value="high" data-i18n="prioHigh">فوری</option>
+                  <option value="medium" selected data-i18n="prioMedium">متوسط</option>
+                  <option value="low" data-i18n="prioLow">عادی</option>
+                </select>
+                <button class="btn btn-primary" type="submit" data-i18n="add">افزودن</button>
+              </form>
+              <div class="task-list" id="overviewTasksList"></div>
+            </div>
+
+            <div class="card col-5">
+              <div class="card-header">
+                <h3 class="card-title" data-i18n="quickFocus">تمرکز سریع</h3>
+                <button class="btn btn-sm" data-nav="focus" data-i18n="openTimer">بازکردن تایمر</button>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:var(--r-sm);background:var(--bg-surface-2);border:1px solid var(--border);margin-bottom:16px">
+                <div>
+                  <div class="muted" style="font-size:11.5px;font-weight:600" data-i18n="tabPomodoro">پومودورو</div>
+                  <div class="font-display ltr-num" id="miniTimerDisplay" style="font-size:30px;font-weight:700;font-variant-numeric:tabular-nums">25:00</div>
+                </div>
+                <button class="btn btn-primary" id="miniTimerToggleBtn" data-i18n="start">شروع</button>
+              </div>
+
+              <div class="card-header" style="margin-bottom:10px">
+                <h3 class="card-title" style="font-size:15px" data-i18n="pinnedNote">یادداشت سنجاق‌شده</h3>
+                <button class="btn btn-sm" data-nav="notes" data-i18n="openNotes">بازکردن یادداشت‌ها</button>
+              </div>
+              <div id="overviewNotePreview"></div>
+            </div>
+
+            <div class="card col-12">
+              <div class="card-header">
+                <h3 class="card-title" data-i18n="todaysHabits">عادت‌های امروز</h3>
+                <button class="btn btn-sm" data-nav="habits" data-i18n="sevenDayGrid">نمای ۷ روزه</button>
+              </div>
+              <div class="task-list" id="overviewHabitsList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== VIEW: TASKS ========== -->
+        <section class="view" id="view-tasks">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" data-i18n="taskManager">مدیریت کارها</h2>
+                <div class="card-sub" id="tasksCountSummary">--</div>
+              </div>
+              <button class="btn btn-sm btn-danger" id="clearCompletedTasksBtn" data-i18n="clearCompleted">پاک‌کردن انجام‌شده‌ها</button>
+            </div>
+
+            <form class="inline-form mb-3" id="addTaskForm">
+              <input class="input grow" id="newTaskTitle" type="text" data-i18n-placeholder="newTaskPlaceholder" placeholder="یک کار جدید بنویسید..." aria-label="Task title">
+              <select class="select" id="newTaskPriority" style="width:120px" aria-label="Task priority">
+                <option value="high" data-i18n="prioHigh">فوری</option>
+                <option value="medium" selected data-i18n="prioMedium">متوسط</option>
+                <option value="low" data-i18n="prioLow">عادی</option>
+              </select>
+              <select class="select" id="newTaskCategory" style="width:130px" aria-label="Task category">
+                <option value="Work" data-i18n="catWork">کار</option>
+                <option value="Personal" data-i18n="catPersonal">شخصی</option>
+                <option value="Health" data-i18n="catHealth">سلامت</option>
+                <option value="Learning" data-i18n="catLearning">یادگیری</option>
+                <option value="Finance" data-i18n="catFinance">مالی</option>
+              </select>
+              <button class="btn btn-primary" type="submit" data-i18n="addTask">افزودن کار</button>
+            </form>
+
+            <div class="toolbar">
+              <div class="tabs" role="tablist">
+                <button class="tab-btn active" data-task-filter="all" data-i18n="filterAll">همه</button>
+                <button class="tab-btn" data-task-filter="active" data-i18n="filterActive">فعال</button>
+                <button class="tab-btn" data-task-filter="completed" data-i18n="filterCompleted">انجام‌شده</button>
+              </div>
+              <div class="row-gap">
+                <select class="select" id="taskCategoryFilter" style="width:150px" aria-label="Filter category">
+                  <option value="All" data-i18n="allCategories">همه دسته‌ها</option>
+                  <option value="Work" data-i18n="catWork">کار</option>
+                  <option value="Personal" data-i18n="catPersonal">شخصی</option>
+                  <option value="Health" data-i18n="catHealth">سلامت</option>
+                  <option value="Learning" data-i18n="catLearning">یادگیری</option>
+                  <option value="Finance" data-i18n="catFinance">مالی</option>
+                </select>
+                <input class="input" id="taskSearchInput" type="search" data-i18n-placeholder="searchTasksPlaceholder" placeholder="جست‌وجوی کارها..." style="width:190px" aria-label="Search tasks">
+              </div>
+            </div>
+
+            <div class="task-list" id="tasksList"></div>
+          </div>
+        </section>
+
+        <!-- ========== VIEW: NOTES ========== -->
+        <section class="view" id="view-notes">
+          <div class="notes-shell">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title" data-i18n="navNotes">یادداشت‌ها</h2>
+                <button class="btn btn-sm btn-primary" id="newNoteBtn" data-i18n="newNote">+ یادداشت جدید</button>
+              </div>
+              <input class="input mb-3" id="noteSearchInput" type="search" data-i18n-placeholder="searchNotesPlaceholder" placeholder="جست‌وجوی یادداشت‌ها یا برچسب..." aria-label="Search notes">
+              <div class="note-list" id="notesList"></div>
+            </div>
+
+            <div class="card">
+              <div id="noteEditorEmpty" class="empty" style="display:none" data-i18n="noteEmptySelect">یک یادداشت را انتخاب کنید یا یادداشت جدید بسازید.</div>
+              <div id="noteEditorWrap">
+                <div class="row-gap" style="justify-content:space-between;margin-bottom:10px">
+                  <select class="select" id="noteTagSelect" style="width:135px" aria-label="Note tag">
+                    <option value="Daily" data-i18n="tagDaily">روزانه</option>
+                    <option value="Work" data-i18n="catWork">کار</option>
+                    <option value="Personal" data-i18n="catPersonal">شخصی</option>
+                    <option value="Learning" data-i18n="catLearning">یادگیری</option>
+                    <option value="Ideas" data-i18n="tagIdeas">ایده‌ها</option>
+                  </select>
+                  <div class="row-gap">
+                    <button class="btn btn-sm" id="notePinBtn">سنجاق</button>
+                    <button class="btn btn-sm btn-danger" id="noteDeleteBtn" data-i18n="delete">حذف</button>
+                  </div>
+                </div>
+                <input class="note-editor-title" id="noteTitleInput" type="text" data-i18n-placeholder="noteTitlePlaceholder" placeholder="عنوان یادداشت..." aria-label="Note title">
+                <textarea class="note-editor-body" id="noteBodyInput" data-i18n-placeholder="noteBodyPlaceholder" placeholder="افکار، چک‌لیست‌ها یا یادداشت‌های سریع خود را اینجا بنویسید..." aria-label="Note body"></textarea>
+                <div class="note-footer">
+                  <span id="noteStats">0 کلمه · 0 نویسه</span>
+                  <span id="noteSavedAt">--</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== VIEW: FOCUS TIMER ========== -->
+        <section class="view" id="view-focus">
+          <div class="mb-3">
+            <div class="tabs" role="tablist">
+              <button class="tab-btn active" data-focus-tab="pomodoro" data-i18n="tabPomodoro">پومودورو</button>
+              <button class="tab-btn" data-focus-tab="stopwatch" data-i18n="tabStopwatch">کرنومتر</button>
+            </div>
+          </div>
+
+          <div id="focusPomodoroPane">
+            <div class="focus-wrap">
+              <div class="card timer-stage">
+                <div class="tabs" role="group" aria-label="Timer preset">
+                  <button class="tab-btn active" data-pomo-preset="focus" data-i18n="presetFocus">۲۵د تمرکز</button>
+                  <button class="tab-btn" data-pomo-preset="short" data-i18n="presetShort">۵د کوتاه</button>
+                  <button class="tab-btn" data-pomo-preset="long" data-i18n="presetLong">۱۵د بلند</button>
+                  <button class="tab-btn" data-pomo-preset="custom" data-i18n="presetCustom">دلخواه</button>
+                </div>
+
+                <div class="row-gap mt-3" id="customDurationWrap" style="display:none;justify-content:center">
+                  <input class="input ltr-num" id="customDurationInput" type="number" min="1" max="180" value="30" style="width:90px" aria-label="Custom minutes">
+                  <span class="muted" data-i18n="minutesUnit">دقیقه</span>
+                  <button class="btn btn-sm btn-primary" id="applyCustomDurationBtn" data-i18n="apply">اعمال</button>
+                </div>
+
+                <div class="ring-box">
+                  <svg viewBox="0 0 220 220" aria-hidden="true">
+                    <circle class="ring-track" cx="110" cy="110" r="98"></circle>
+                    <circle class="ring-prog" id="timerRingProg" cx="110" cy="110" r="98"></circle>
+                  </svg>
+                  <div class="ring-center">
+                    <div class="timer-digits" id="timerDigits">25:00</div>
+                    <div class="timer-mode-label" id="timerModeLabel">تمرکز عمیق</div>
+                  </div>
+                </div>
+
+                <div class="row-gap" style="justify-content:center">
+                  <button class="btn btn-primary" id="pomoStartBtn" style="min-width:110px">شروع</button>
+                  <button class="btn" id="pomoResetBtn" data-i18n="reset">بازنشانی</button>
+                </div>
+
+                <label class="row-gap mt-3 muted" style="font-size:13px;cursor:pointer">
+                  <input type="checkbox" id="focusSoundToggle" checked>
+                  <span data-i18n="soundEffectsLabel">صدای افکت‌ها و زنگ پایان جلسه</span>
+                </label>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title" data-i18n="sessionStats">آمار جلسه‌ها</h3>
+                </div>
+                <div class="budget-summary" style="grid-template-columns:1fr 1fr">
+                  <div class="budget-stat">
+                    <div class="muted" style="font-size:12px" data-i18n="completedLabel">تکمیل‌شده</div>
+                    <div class="budget-val ltr-num" id="focusSessionCount">0</div>
+                  </div>
+                  <div class="budget-stat">
+                    <div class="muted" style="font-size:12px" data-i18n="totalFocusedLabel">مجموع تمرکز</div>
+                    <div class="budget-val" id="focusTotalMinutes">0 دقیقه</div>
+                  </div>
+                </div>
+                <h4 class="card-sub mb-2" style="font-weight:600" data-i18n="recentLog">گزارش اخیر</h4>
+                <div class="lap-list" id="focusLogList"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="focusStopwatchPane" style="display:none">
+            <div class="focus-wrap">
+              <div class="card timer-stage">
+                <div class="timer-mode-label" data-i18n="precisionStopwatch">کرنومتر دقیق</div>
+                <div class="sw-digits" id="swDisplay">00:00.00</div>
+                <div class="row-gap" style="justify-content:center">
+                  <button class="btn btn-primary" id="swStartBtn" style="min-width:104px">شروع</button>
+                  <button class="btn" id="swLapBtn" data-i18n="lap">ثبت دور</button>
+                  <button class="btn" id="swResetBtn" data-i18n="reset">بازنشانی</button>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title" data-i18n="recordedLaps">دورهای ثبت‌شده</h3>
+                </div>
+                <div class="lap-list" id="swLapList"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== VIEW: HABITS ========== -->
+        <section class="view" id="view-habits">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" data-i18n="habitTracker">پیگیری عادت‌ها</h2>
+                <div class="card-sub" data-i18n="habitSub">روی هر خانه در جدول ۷ روز اخیر کلیک کنید تا وضعیت آن تغییر کند</div>
+              </div>
+            </div>
+
+            <form class="inline-form mb-3" id="addHabitForm">
+              <input class="input grow" id="newHabitInput" type="text" data-i18n-placeholder="newHabitPlaceholder" placeholder="یک عادت روزانه اضافه کنید (مثلاً ۱۰ دقیقه نوشتن)..." aria-label="Habit name">
+              <button class="btn btn-primary" type="submit" data-i18n="addHabit">افزودن عادت</button>
+            </form>
+
+            <div class="habit-scroll">
+              <table class="habit-table">
+                <thead id="habitHead"></thead>
+                <tbody id="habitBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== VIEW: QUICK TOOLS ========== -->
+        <section class="view" id="view-tools">
+          <div class="mb-3">
+            <div class="tabs" role="tablist">
+              <button class="tab-btn active" data-tool-tab="calculator" data-i18n="tabCalculator">ماشین‌حساب</button>
+              <button class="tab-btn" data-tool-tab="converter" data-i18n="tabConverter">تبدیل واحد</button>
+              <button class="tab-btn" data-tool-tab="budget" data-i18n="tabBudget">بودجه روزانه</button>
+            </div>
+          </div>
+
+          <!-- Calculator -->
+          <div id="toolCalculatorPane">
+            <div class="calc-layout">
+              <div class="card">
+                <div class="calc-screen">
+                  <div class="calc-expr" id="calcScreenExpr"></div>
+                  <div class="calc-value" id="calcScreenVal">0</div>
+                </div>
+                <div class="calc-grid">
+                  <button class="calc-key op" data-calc-key="C">C</button>
+                  <button class="calc-key op" data-calc-key="NEG">±</button>
+                  <button class="calc-key op" data-calc-key="%">%</button>
+                  <button class="calc-key op" data-calc-key="÷">÷</button>
+
+                  <button class="calc-key" data-calc-key="7">7</button>
+                  <button class="calc-key" data-calc-key="8">8</button>
+                  <button class="calc-key" data-calc-key="9">9</button>
+                  <button class="calc-key op" data-calc-key="×">×</button>
+
+                  <button class="calc-key" data-calc-key="4">4</button>
+                  <button class="calc-key" data-calc-key="5">5</button>
+                  <button class="calc-key" data-calc-key="6">6</button>
+                  <button class="calc-key op" data-calc-key="−">−</button>
+
+                  <button class="calc-key" data-calc-key="1">1</button>
+                  <button class="calc-key" data-calc-key="2">2</button>
+                  <button class="calc-key" data-calc-key="3">3</button>
+                  <button class="calc-key op" data-calc-key="+">+</button>
+
+                  <button class="calc-key" data-calc-key="0">0</button>
+                  <button class="calc-key" data-calc-key=".">.</button>
+                  <button class="calc-key" data-calc-key="BS" aria-label="Backspace">⌫</button>
+                  <button class="calc-key eq" data-calc-key="=">=</button>
+                </div>
+                <p class="muted mt-2" style="font-size:12px" data-i18n="calcKbHint">پشتیبانی از کیبورد: اعداد، + - * /، Enter، Backspace و C</p>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title" data-i18n="historyTape">تاریخچه محاسبات</h3>
+                  <button class="btn btn-sm" id="clearCalcHistoryBtn" data-i18n="clearTape">پاک‌کردن</button>
+                </div>
+                <p class="card-sub mb-2" data-i18n="historyHint">برای استفاده دوباره، روی هر نتیجه کلیک کنید.</p>
+                <div class="lap-list" id="calcHistoryList"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Unit Converter -->
+          <div id="toolConverterPane" style="display:none">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title" data-i18n="tabConverter">تبدیل واحد</h2>
+                <select class="select" id="convCategory" style="width:190px" aria-label="Unit category">
+                  <option value="length" data-i18n="convLength">طول</option>
+                  <option value="weight" data-i18n="convWeight">وزن</option>
+                  <option value="temperature" data-i18n="convTemp">دما</option>
+                  <option value="storage" data-i18n="convStorage">حافظه دیجیتال</option>
+                </select>
+              </div>
+
+              <div class="conv-grid">
+                <div class="field">
+                  <label for="convInputVal" data-i18n="fromLabel">از</label>
+                  <select class="select mb-2" id="convFromUnit"></select>
+                  <input class="input ltr-num" id="convInputVal" type="number" step="any" value="1">
+                </div>
+
+                <button class="btn" id="convSwapBtn" title="Swap units" aria-label="Swap units" style="height:40px">⇄</button>
+
+                <div class="field">
+                  <label for="convOutputVal" data-i18n="toLabel">به</label>
+                  <select class="select mb-2" id="convToUnit"></select>
+                  <input class="input ltr-num" id="convOutputVal" type="text" readonly>
+                </div>
+              </div>
+
+              <div class="mt-4" style="padding:12px 14px;border-radius:var(--r-sm);background:var(--bg-surface-2);border:1px solid var(--border);font-family:var(--font-mono);font-size:13.5px" id="convFormula">
+                --
+              </div>
+            </div>
+          </div>
+
+          <!-- Budget Tracker -->
+          <div id="toolBudgetPane" style="display:none">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title" data-i18n="budgetTitle">مدیریت هزینه و بودجه روزانه</h2>
+              </div>
+
+              <div class="budget-summary">
+                <div class="budget-stat">
+                  <div class="muted" style="font-size:12px" data-i18n="incomeLabel">درآمد</div>
+                  <div class="budget-val text-ok ltr-num" id="budIncome">$0.00</div>
+                </div>
+                <div class="budget-stat">
+                  <div class="muted" style="font-size:12px" data-i18n="expenseLabel">هزینه‌ها</div>
+                  <div class="budget-val text-danger ltr-num" id="budExpense">$0.00</div>
+                </div>
+                <div class="budget-stat">
+                  <div class="muted" style="font-size:12px" data-i18n="netBalanceLabel">مانده خالص</div>
+                  <div class="budget-val ltr-num" id="budBalance">$0.00</div>
+                </div>
+              </div>
+
+              <form class="inline-form mb-3" id="addBudgetForm">
+                <input class="input grow" id="budDesc" type="text" data-i18n-placeholder="budDescPlaceholder" placeholder="توضیح (مثلاً ناهار، پروژه فریلنس)..." aria-label="Entry description">
+                <input class="input ltr-num" id="budAmount" type="number" step="0.01" min="0.01" data-i18n-placeholder="budAmountPlaceholder" placeholder="مبلغ" style="width:115px" aria-label="Entry amount">
+                <select class="select" id="budType" style="width:115px" aria-label="Entry type">
+                  <option value="expense" data-i18n="typeExpense">هزینه</option>
+                  <option value="income" data-i18n="typeIncome">درآمد</option>
+                </select>
+                <select class="select" id="budCategory" style="width:130px" aria-label="Entry category">
+                  <option value="Food" data-i18n="bcatFood">غذا و کافه</option>
+                  <option value="Groceries" data-i18n="bcatGroceries">خرید روزانه</option>
+                  <option value="Transport" data-i18n="bcatTransport">حمل‌ونقل</option>
+                  <option value="Bills" data-i18n="bcatBills">قبوض</option>
+                  <option value="Shopping" data-i18n="bcatShopping">خرید</option>
+                  <option value="Income" data-i18n="incomeLabel">درآمد</option>
+                  <option value="Other" data-i18n="bcatOther">سایر</option>
+                </select>
+                <button class="btn btn-primary" type="submit" data-i18n="logEntry">ثبت</button>
+              </form>
+
+              <div class="toolbar">
+                <div class="tabs">
+                  <button class="tab-btn active" data-budget-filter="all" data-i18n="filterAll">همه</button>
+                  <button class="tab-btn" data-budget-filter="income" data-i18n="incomeLabel">درآمد</button>
+                  <button class="tab-btn" data-budget-filter="expense" data-i18n="expenseLabel">هزینه‌ها</button>
+                </div>
+              </div>
+
+              <div class="tx-list" id="budgetList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== VIEW: SETTINGS ========== -->
+        <section class="view" id="view-settings">
+          <div class="settings-grid">
+            <div class="card">
+              <h2 class="card-title mb-3" data-i18n="appearanceTitle">ظاهر و شخصی‌سازی</h2>
+
+              <div class="field mb-3">
+                <label for="settingsUserName" data-i18n="displayNameLabel">نام شما (برای خوش‌آمدگویی صفحه اصلی)</label>
+                <input class="input" id="settingsUserName" type="text" data-i18n-placeholder="displayNamePlaceholder" placeholder="نام خود را بنویسید">
+              </div>
+
+              <div class="field mb-3">
+                <label data-i18n="languageLabel">زبان برنامه / Language</label>
+                <div class="lang-toggle" style="width:fit-content">
+                  <button class="lang-btn active" data-set-lang="fa" style="padding:7px 14px">فارسی (RTL)</button>
+                  <button class="lang-btn" data-set-lang="en" style="padding:7px 14px">English (LTR)</button>
+                </div>
+              </div>
+
+              <div class="field mb-3">
+                <label class="row-gap" style="cursor:pointer;font-size:13.5px;color:var(--ink)">
+                  <input type="checkbox" id="settingsSoundToggle" checked>
+                  <span data-i18n="soundEffectsSettings">صدای افکت‌ها هنگام تیک‌زدن و پایان تایمر</span>
+                </label>
+              </div>
+
+              <div class="field mb-3">
+                <label data-i18n="visualModeLabel">حالت بصری</label>
+                <div class="theme-cards">
+                  <button class="theme-choice" data-set-mode="classic">
+                    <div class="theme-swatch-row">
+                      <span class="theme-swatch" style="background:#f6f2ea"></span>
+                      <span class="theme-swatch" style="background:#fffdf8"></span>
+                      <span class="theme-swatch" style="background:#1e3a5f"></span>
+                    </div>
+                    <div style="font-weight:700" data-i18n="modeClassic">کلاسیک</div>
+                    <div class="muted" style="font-size:12px" data-i18n="classicDesc">کاغذی گرم، خطوط منظم، حس آرام و کلاسیک</div>
+                  </button>
+
+                  <button class="theme-choice active" data-set-mode="modern">
+                    <div class="theme-swatch-row">
+                      <span class="theme-swatch" style="background:#090e1c"></span>
+                      <span class="theme-swatch" style="background:#6366f1"></span>
+                      <span class="theme-swatch" style="background:#22d3ee"></span>
+                    </div>
+                    <div style="font-weight:700" data-i18n="modeModern">مدرن</div>
+                    <div class="muted" style="font-size:12px" data-i18n="modernDesc">سرمه‌ای شبانه، کارت‌های شیشه‌ای و سایه‌های نرم</div>
+                  </button>
+                </div>
+              </div>
+
+              <div class="field mb-3">
+                <label data-i18n="accentLabel">رنگ تأکید</label>
+                <div class="accent-row">
+                  <button class="accent-dot active" data-set-accent="default"><span class="swatch-circle" style="background:linear-gradient(135deg,#1e3a5f,#6366f1)"></span><span data-i18n="accDefault">اصلی</span></button>
+                  <button class="accent-dot" data-set-accent="emerald"><span class="swatch-circle" style="background:#10b981"></span><span data-i18n="accEmerald">زمردی</span></button>
+                  <button class="accent-dot" data-set-accent="amber"><span class="swatch-circle" style="background:#f59e0b"></span><span data-i18n="accAmber">کهربایی</span></button>
+                  <button class="accent-dot" data-set-accent="plum"><span class="swatch-circle" style="background:#a855f7"></span><span data-i18n="accPlum">ارغوانی</span></button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label data-i18n="densityLabel">تراکم چیدمان</label>
+                <div class="tabs" style="width:fit-content">
+                  <button class="tab-btn" data-set-density="compact" data-i18n="denCompact">فشرده</button>
+                  <button class="tab-btn active" data-set-density="comfortable" data-i18n="denComfortable">راحت</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title mb-3" data-i18n="dataBackupTitle">داده‌ها و نسخه پشتیبان</h2>
+              <p class="muted mb-3" style="font-size:13.5px" data-i18n="dataBackupDesc">تمام داده‌های DayFlow روی مرورگر شما (localStorage) ذخیره می‌شود. هر زمان خواستید می‌توانید نسخه پشتیبان JSON بگیرید یا بازیابی کنید.</p>
+
+              <div class="row-gap mb-4">
+                <button class="btn btn-primary" id="exportJsonBtn" data-i18n="exportJson">دانلود پشتیبان JSON</button>
+                <button class="btn" id="copyJsonBtn" data-i18n="copyJson">کپی JSON</button>
+              </div>
+
+              <div class="field mb-3">
+                <label for="importFileInput" data-i18n="importFileLabel">بازیابی از فایل JSON</label>
+                <input class="input" id="importFileInput" type="file" accept=".json,application/json">
+              </div>
+
+              <div class="field mb-4">
+                <label for="importJsonText" data-i18n="importPasteLabel">یا متن JSON پشتیبان را جای‌گذاری کنید</label>
+                <textarea class="textarea ltr-num" id="importJsonText" rows="4" placeholder='{"version":2,"tasks":[...]}'></textarea>
+                <div class="mt-2"><button class="btn btn-sm" id="importPasteBtn" data-i18n="importPasteBtn">واردکردن JSON</button></div>
+              </div>
+
+              <div style="border-top:1px solid var(--border);padding-top:14px">
+                <div class="row-gap">
+                  <button class="btn" id="resetSampleBtn" data-i18n="resetSample">بازگردانی داده نمونه</button>
+                  <button class="btn btn-danger" id="clearAllBtn" data-i18n="clearAll">پاک‌کردن همه داده‌ها</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Sticky Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Mobile Navigation">
+    <button class="bnav-item active" data-nav="overview">
+      <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+      <span data-i18n="navToday">امروز</span>
+    </button>
+    <button class="bnav-item" data-nav="tasks">
+      <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span data-i18n="navTasks">کارها</span>
+    </button>
+    <button class="bnav-item" data-nav="notes">
+      <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+      <span data-i18n="navNotesShort">یادداشت</span>
+    </button>
+    <button class="bnav-item" data-nav="focus">
+      <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/></svg>
+      <span data-i18n="navFocusShort">تمرکز</span>
+    </button>
+    <button class="bnav-item" data-nav="habits">
+      <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+      <span data-i18n="navHabits">عادت‌ها</span>
+    </button>
+    <button class="bnav-item" data-nav="tools">
+      <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8"/><path d="M8 15h8"/></svg>
+      <span data-i18n="navTools">ابزارها</span>
+    </button>
+    <button class="bnav-item" data-nav="settings">
+      <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33"/></svg>
+      <span data-i18n="navMore">بیشتر</span>
+    </button>
+  </nav>
+
+  <!-- Edit Task Modal -->
+  <div class="modal-backdrop" id="editTaskModal" role="dialog" aria-modal="true" aria-labelledby="editTaskHeading">
+    <div class="modal">
+      <h3 class="card-title mb-3" id="editTaskHeading" data-i18n="editTaskTitle">ویرایش کار</h3>
+      <form id="editTaskForm">
+        <div class="field mb-3">
+          <label for="editTaskTitle" data-i18n="titleLabel">عنوان</label>
+          <input class="input" id="editTaskTitle" type="text" required>
+        </div>
+        <div class="row-gap mb-4">
+          <div class="field" style="flex:1">
+            <label for="editTaskPriority" data-i18n="priorityLabel">اولویت</label>
+            <select class="select" id="editTaskPriority">
+              <option value="high" data-i18n="prioHigh">فوری</option>
+              <option value="medium" data-i18n="prioMedium">متوسط</option>
+              <option value="low" data-i18n="prioLow">عادی</option>
+            </select>
+          </div>
+          <div class="field" style="flex:1">
+            <label for="editTaskCategory" data-i18n="categoryLabel">دسته‌بندی</label>
+            <select class="select" id="editTaskCategory">
+              <option value="Work" data-i18n="catWork">کار</option>
+              <option value="Personal" data-i18n="catPersonal">شخصی</option>
+              <option value="Health" data-i18n="catHealth">سلامت</option>
+              <option value="Learning" data-i18n="catLearning">یادگیری</option>
+              <option value="Finance" data-i18n="catFinance">مالی</option>
+            </select>
+          </div>
+        </div>
+        <div class="row-gap" style="justify-content:flex-end">
+          <button class="btn" type="button" id="editTaskCancel" data-i18n="cancel">انصراف</button>
+          <button class="btn btn-primary" type="submit" data-i18n="saveChanges">ذخیره تغییرات</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal">
+      <h3 class="card-title mb-2" id="confirmModalTitle">تأیید</h3>
+      <p class="muted mb-4" id="confirmModalMsg"></p>
+      <div class="row-gap" style="justify-content:flex-end">
+        <button class="btn" type="button" id="confirmModalCancel" data-i18n="cancel">انصراف</button>
+        <button class="btn btn-danger" type="button" id="confirmModalOk" data-i18n="confirm">تأیید</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
